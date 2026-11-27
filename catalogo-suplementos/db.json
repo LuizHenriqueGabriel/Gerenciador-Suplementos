@@ -1,0 +1,25 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Whey Protein Concentrado 1kg",
+      "description": "Proteína concentrada do soro do leite - Sabor Chocolate",
+      "price": 119.90,
+      "category": "Proteínas"
+    },
+    {
+      "id": 2,
+      "name": "Creatina Monohidratada 300g",
+      "description": "Creatina pura micronizada sem sabor",
+      "price": 89.90,
+      "category": "Aminoácidos"
+    },
+    {
+      "id": 3,
+      "name": "Pré-Treino Haze 300g",
+      "description": "Suplemento energético com cafeína e beta-alanina - Sabor Melancia",
+      "price": 109.90,
+      "category": "Pré-Treino"
+    }
+  ]
+}
