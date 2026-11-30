@@ -1,0 +1,36 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.topbar {
+  background: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+  gap: 8px;
+  z-index: 2;
+}
+
+.title {
+  font-weight: 500;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.container {
+  flex: 1;
+}
+
+.sidebar {
+  width: 240px;
+}
+
+.content {
+  padding: 24px;
+}
+
+.active {
+  background: var(--mat-sys-secondary-container);
+}
