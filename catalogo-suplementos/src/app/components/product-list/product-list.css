@@ -1,0 +1,70 @@
+/* Seleciona o elemento que agrupa a tela de produtos. */
+.product-list {
+  /* Define a largura máxima do conteúdo da tela. */
+  max-width: 1200px;
+  /* Permite que o conteúdo encolha junto com telas estreitas. */
+  width: 100%;
+  /* Evita que o conteúdo force a página a ficar mais larga. */
+  min-width: 0;
+  /* Centraliza o conteúdo quando houver espaço sobrando. */
+  margin: 0 auto;
+}
+/* Seleciona o campo de busca. */
+.search-field {
+  /* Permite que o campo use a largura disponível. */
+  width: 100%;
+  /* Evita que o campo fique largo demais em telas grandes. */
+  max-width: 420px;
+}
+/* Seleciona a área ao redor da tabela. */
+.table-container {
+  /* Restringe a área rolável à largura disponível. */
+  max-width: 100%;
+  /* Faz o contêiner acompanhar a largura da tela. */
+  width: 100%;
+  /* Permite rolagem horizontal se a tabela não couber na tela. */
+  overflow-x: auto;
+  /* Mantém a rolagem horizontal dentro da tabela. */
+  overscroll-behavior-x: contain;
+  /* Deixa a rolagem horizontal mais natural em dispositivos touch. */
+  -webkit-overflow-scrolling: touch;
+}
+/* Seleciona a tabela de produtos. */
+.product-table {
+  /* Faz a tabela ocupar toda a largura disponível. */
+  width: 100%;
+  /* Mantém uma largura mínima para preservar o espaço das colunas. */
+  min-width: 800px;
+}
+/* Mantém o paginador limitado à largura do conteúdo. */
+mat-paginator {
+  /* Faz o paginador ocupar a largura disponível. */
+  width: 100%;
+  /* Inclui bordas e espaçamentos na largura total do paginador. */
+  box-sizing: border-box;
+}
+/* Estiliza as mensagens de carregamento e lista vazia. */
+.status-message {
+  /* Adiciona espaço acima e abaixo da mensagem. */
+  margin: 16px 0;
+}
+/* Estiliza a mensagem de erro. */
+.error-message {
+  /* Usa uma cor vermelha para destacar o problema. */
+  color: #b3261e;
+  /* Adiciona espaço acima e abaixo da mensagem. */
+  margin: 16px 0;
+}
+/* Ajusta os elementos da lista em telas de celular. */
+@media (max-width: 600px) {
+  /* Reduz o título para ele caber melhor na tela estreita. */
+  .product-list h1 {
+    /* Define um tamanho de título mais adequado para celular. */
+    font-size: 1.5rem;
+  }
+  /* Permite que a busca use toda a largura disponível no celular. */
+  .search-field {
+    /* Remove o limite de largura aplicado em telas maiores. */
+    max-width: none;
+  }
+}

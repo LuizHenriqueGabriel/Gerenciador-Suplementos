@@ -31,6 +31,15 @@
   padding: 24px;
 }
 
+/* Aplica espaçamentos menores quando a tela tem até 600 pixels de largura. */
+@media (max-width: 600px) {
+  /* Seleciona a área de conteúdo do painel. */
+  .content {
+    /* Reduz o espaço ao redor da página em telas de celular. */
+    padding: 16px;
+  }
+}
+
 .active {
   background: var(--mat-sys-secondary-container);
 }
