@@ -4,65 +4,82 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 // Importa o formulário modal de cadastro e edição.
 import { ProductForm } from '../product-form/product-form';
-
+// Importa o modal de confirmação e o tipo dos dados que ele recebe.
+import { ConfirmDialog, ConfirmDialogData } from '../confirm-dialog/confirm-dialog';
 
 // Importa o módulo de ordenação e o tipo do evento emitido pelos cabeçalhos.
 import { MatSortModule, Sort } from '@angular/material/sort';
+
 // Importa Product e ProductQuery, usados para tipar dados e consultas.
 import { Product, ProductQuery } from '../../models/product';
+
 // Importa o recurso que formata preços como valores monetários.
 import { CurrencyPipe } from '@angular/common';
+
 // Importa os recursos Angular para componente, ciclo de vida, injeção e limpeza.
 import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+
 // Importa a integração de formulários reativos com o Angular.
 import { ReactiveFormsModule, FormControl } from '@angular/forms';
+
 // Importa o recurso que encerra a inscrição quando o componente é destruído.
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+
 // Importa o paginador do Angular Material e o tipo do evento de página.
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+
 // Importa os botões do Angular Material usados no HTML.
 import { MatButtonModule } from '@angular/material/button';
+
 // Importa os campos de formulário do Angular Material usados na busca.
 import { MatFormFieldModule } from '@angular/material/form-field';
+
 // Importa a diretiva que estiliza a caixa de busca.
 import { MatInputModule } from '@angular/material/input';
+
 // Importa a tabela do Angular Material.
 import { MatTableModule } from '@angular/material/table';
+
 // Importa o serviço que conversa com a API de produtos.
 import { ProductService } from '../../services/product';
+
 // Importa operadores para atrasar, normalizar e evitar buscas repetidas.
 import { debounceTime, distinctUntilChanged, map } from 'rxjs';
+
 // Configura esta classe como um componente Angular.
 @Component({
-// Define o seletor usado para identificar o componente.
+
   selector: 'app-product-list',
-// Declara os recursos que o HTML deste componente poderá usar.
+
   imports: [
-    // Permite formatar valores de preço como moeda.
+    
     CurrencyPipe,
-    // Permite usar botões do Angular Material.
+    
     MatButtonModule,
-    // Permite usar campos de formulário do Angular Material.
-    // Permite usar ícones do Angular Material.
+    
     MatIconModule,
+
     MatFormFieldModule,
-    // Permite conectar o campo de busca a um FormControl.
+    
     ReactiveFormsModule,
-    // Permite usar o paginador do Angular Material.
+    
     MatPaginatorModule,
-    // Permite usar a diretiva matInput na busca.
+    
     MatInputModule,
-    // Permite usar a tabela do Angular Material.
+  
     MatTableModule,
-        // Habilita a ordenação do Angular Material neste componente.
+        
     MatSortModule,
   ],
+
 // Aponta para o arquivo HTML deste componente.
   templateUrl: './product-list.html',
 // Aponta para o arquivo CSS deste componente.
   styleUrl: './product-list.css',
 // Fecha a configuração do componente.
 })
+
+
 // Declara a classe e avisa que ela executará uma ação ao ser iniciada.
 export class ProductList implements OnInit {
 // Pede ao Angular uma instância pronta do serviço de produtos.
@@ -175,6 +192,55 @@ export class ProductList implements OnInit {
       });
 // Fecha o método openForm.
   }
+
+  // Pede confirmação antes de excluir o produto da linha.
+  protected onDelete(product: Product): void {
+    // Sem id não há como excluir na API.
+    if (product.id === undefined) {
+      return;
+    }
+    const id = product.id;
+    // Abre o modal de confirmação com a mensagem personalizada.
+    this.dialog
+      .open<ConfirmDialog, ConfirmDialogData, boolean>(ConfirmDialog, {
+        width: '420px',
+        maxWidth: '95vw',
+        data: {
+          title: 'Excluir suplemento',
+          message: `Deseja realmente excluir "${product.name}"? Esta ação não pode ser desfeita.`,
+          confirmText: 'Excluir',
+        },
+      })
+      .afterClosed()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+    // Só exclui se a pessoa confirmou.
+      .subscribe((confirmed) => {
+        if (confirmed) {
+          this.deleteProduct(id);
+        }
+      });
+    // Fecha o método onDelete.
+  }
+  
+  // Envia o DELETE para a API e atualiza a tabela.
+  private deleteProduct(id: number): void {
+    this.productService.delete(id).subscribe({
+      next: () => {
+        // Se apagou o único item de uma página que não é a primeira, volta uma página.
+        if (this.dataSource.length === 1 && this.pageIndex > 0) {
+          this.pageIndex -= 1;
+        }
+        // Recarrega a tabela com os dados atualizados.
+        this.loadProducts();
+      },
+      error: (error: unknown) => {
+        console.error('Erro ao excluir o suplemento:', error);
+        this.errorMessage = 'Não foi possível excluir o suplemento. Verifique se a API está rodando.';
+      },
+    });
+    // Fecha o método deleteProduct.
+  }
+
   
 // Recebe o campo e a direção escolhidos no cabeçalho da tabela.
   protected onSortChange(sort: Sort): void {

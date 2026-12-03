@@ -1,1 +1,17 @@
-<p>confirm-dialog works!</p>
+<!-- Título do modal, vindo de quem o abriu. -->
+<h2 mat-dialog-title>{{ data.title }}</h2>
+
+<!-- Mensagem de confirmação. -->
+<mat-dialog-content>
+  <p>{{ data.message }}</p>
+</mat-dialog-content>
+
+<!-- [mat-dialog-close] fecha o modal e devolve false (cancelar) ou true (confirmar). -->
+<mat-dialog-actions align="end">
+  <button mat-button type="button" cdkFocusInitial [mat-dialog-close]="false">
+    {{ data.cancelText ?? 'Cancelar' }}
+  </button>
+  <button mat-flat-button type="button" class="danger" [mat-dialog-close]="true">
+    {{ data.confirmText ?? 'Confirmar' }}
+  </button>
+</mat-dialog-actions>

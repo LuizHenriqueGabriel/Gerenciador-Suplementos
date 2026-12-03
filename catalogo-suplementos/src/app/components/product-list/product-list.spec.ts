@@ -27,7 +27,7 @@ describe('ProductList', () => {
       .expectOne((req) => req.url.endsWith('/products'))
       .flush([], { headers: { 'X-Total-Count': '0' } });
   });
-""
+
   afterEach(() => http.verify());
 
   it('should create', () => {
@@ -56,5 +56,28 @@ describe('ProductList', () => {
       .expectOne((req) => req.url.endsWith('/products'))
       .flush([saved], { headers: { 'X-Total-Count': '1' } });
     expect(component['dataSource'].length).toBe(1);
+  });
+
+  it('exclui o produto e recarrega a lista quando a pessoa confirma', () => {
+    const dialog = TestBed.inject(MatDialog);
+    vi.spyOn(dialog, 'open').mockReturnValue({ afterClosed: () => of(true) } as never);
+
+    component['onDelete']({ id: 4, name: 'Whey', description: 'd', price: 1, category: 'c' });
+
+    const del = http.expectOne((req) => req.url.endsWith('/products/4'));
+    expect(del.request.method).toBe('DELETE');
+    del.flush({});
+    http
+      .expectOne((req) => req.url.endsWith('/products'))
+      .flush([], { headers: { 'X-Total-Count': '0' } });
+  });
+
+  it('não exclui nada quando a pessoa cancela', () => {
+    const dialog = TestBed.inject(MatDialog);
+    vi.spyOn(dialog, 'open').mockReturnValue({ afterClosed: () => of(false) } as never);
+
+    component['onDelete']({ id: 4, name: 'Whey', description: 'd', price: 1, category: 'c' });
+
+    http.expectNone((req) => req.method === 'DELETE');
   });
 });
