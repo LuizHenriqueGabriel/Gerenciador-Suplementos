@@ -1,1 +1,75 @@
-<p>product-form works!</p>
+<!-- Título do modal muda conforme o modo (cadastro ou edição). -->
+<h2 mat-dialog-title>{{ isEdit ? 'Editar suplemento' : 'Novo suplemento' }}</h2>
+
+<!-- Formulário reativo; o Enter também envia (ngSubmit). -->
+<form [formGroup]="form" (ngSubmit)="save()">
+  <mat-dialog-content class="form-content">
+    <!-- Nome -->
+    <mat-form-field appearance="outline">
+      <mat-label>Nome</mat-label>
+      <input matInput formControlName="name" autocomplete="off" />
+      <mat-error>
+        @if (form.controls.name.hasError('required')) {
+          Informe o nome.
+        } @else if (form.controls.name.hasError('minlength')) {
+          O nome deve ter pelo menos 3 caracteres.
+        } @else {
+          O nome deve ter no máximo 80 caracteres.
+        }
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Descrição -->
+    <mat-form-field appearance="outline">
+      <mat-label>Descrição</mat-label>
+      <textarea matInput formControlName="description" rows="3"></textarea>
+      <mat-error>
+        @if (form.controls.description.hasError('required')) {
+          Informe a descrição.
+        } @else if (form.controls.description.hasError('minlength')) {
+          A descrição deve ter pelo menos 5 caracteres.
+        } @else {
+          A descrição deve ter no máximo 200 caracteres.
+        }
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Preço -->
+    <mat-form-field appearance="outline">
+      <mat-label>Preço</mat-label>
+      <span matTextPrefix>R$&nbsp;</span>
+      <input matInput type="number" step="0.01" min="0" formControlName="price" />
+      <mat-error>
+        @if (form.controls.price.hasError('required')) {
+          Informe o preço.
+        } @else {
+          O preço deve ser maior que zero.
+        }
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Categoria -->
+    <mat-form-field appearance="outline">
+      <mat-label>Categoria</mat-label>
+      <mat-select formControlName="category">
+        @for (category of categories; track category) {
+          <mat-option [value]="category">{{ category }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>Selecione uma categoria.</mat-error>
+    </mat-form-field>
+
+    <!-- Erro vindo da API -->
+    @if (errorMessage()) {
+      <p class="error-message" role="alert">{{ errorMessage() }}</p>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <!-- mat-dialog-close fecha o modal sem devolver nada. -->
+    <button mat-button type="button" mat-dialog-close [disabled]="saving()">Cancelar</button>
+    <button mat-flat-button type="submit" [disabled]="form.invalid || saving()">
+      {{ isEdit ? 'Salvar alterações' : 'Cadastrar' }}
+    </button>
+  </mat-dialog-actions>
+</form>

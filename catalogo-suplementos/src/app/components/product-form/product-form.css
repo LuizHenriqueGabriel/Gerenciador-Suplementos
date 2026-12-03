@@ -1,0 +1,18 @@
+/* Empilha os campos do formulário. */
+.form-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* Faz cada campo ocupar toda a largura do modal. */
+mat-form-field {
+  width: 100%;
+}
+
+/* Mensagem de erro vinda da API. */
+.error-message {
+  color: #b3261e;
+  margin: 0;
+}

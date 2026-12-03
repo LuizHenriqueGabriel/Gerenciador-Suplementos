@@ -9,6 +9,18 @@
   /* Centraliza o conteúdo quando houver espaço sobrando. */
   margin: 0 auto;
 }
+
+/* Alinha o título e o botão de novo suplemento na mesma linha. */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* Permite quebrar a linha em telas estreitas. */
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+
 /* Seleciona o campo de busca. */
 .search-field {
   /* Permite que o campo use a largura disponível. */

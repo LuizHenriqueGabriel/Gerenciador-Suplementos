@@ -1,7 +1,16 @@
 <!-- Agrupa os elementos da tela de produtos. -->
 <section class="product-list">
+<!-- Agrupa o título e o botão de cadastro na mesma linha. -->
+  <div class="header">
 <!-- Mostra o título principal da tela. -->
-  <h1>Suplementos Agro+</h1>
+    <h1>Suplementos Agro+</h1>
+<!-- Abre o formulário modal para cadastrar um novo suplemento. -->
+    <button mat-flat-button type="button" (click)="openForm()">
+      <mat-icon>add</mat-icon>
+      Novo suplemento
+    </button>
+<!-- Fecha a linha do cabeçalho. -->
+  </div>
 <!-- Cria o campo de busca que atualiza os resultados após a digitação. -->
   <mat-form-field appearance="outline" class="search-field">
 <!-- Mostra o rótulo do campo de busca. -->
@@ -79,7 +88,7 @@
 <!-- Cria a célula que conterá os botões do produto. -->
         <td mat-cell *matCellDef="let product">
 <!-- Mostra o botão de editar desativado nesta etapa. -->
-          <button mat-button type="button" disabled>Editar</button>
+        <button mat-button type="button" (click)="openForm(product)">Editar</button>
 <!-- Mostra o botão de excluir desativado nesta etapa. -->
           <button mat-button type="button" disabled>Excluir</button>
 <!-- Fecha a célula de ações. -->

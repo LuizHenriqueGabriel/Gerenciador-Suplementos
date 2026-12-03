@@ -1,3 +1,11 @@
+// Importa o serviço que abre janelas modais (diálogos) do Angular Material.
+import { MatDialog } from '@angular/material/dialog';
+// Importa os ícones do Angular Material usados no botão de novo suplemento.
+import { MatIconModule } from '@angular/material/icon';
+// Importa o formulário modal de cadastro e edição.
+import { ProductForm } from '../product-form/product-form';
+
+
 // Importa o módulo de ordenação e o tipo do evento emitido pelos cabeçalhos.
 import { MatSortModule, Sort } from '@angular/material/sort';
 // Importa Product e ProductQuery, usados para tipar dados e consultas.
@@ -35,6 +43,8 @@ import { debounceTime, distinctUntilChanged, map } from 'rxjs';
     // Permite usar botões do Angular Material.
     MatButtonModule,
     // Permite usar campos de formulário do Angular Material.
+    // Permite usar ícones do Angular Material.
+    MatIconModule,
     MatFormFieldModule,
     // Permite conectar o campo de busca a um FormControl.
     ReactiveFormsModule,
@@ -91,6 +101,10 @@ export class ProductList implements OnInit {
     // Permite ordenar pelo preço do produto.
     'price',
   ];
+
+  // Pede ao Angular o serviço que abre os diálogos (modais).
+  private readonly dialog = inject(MatDialog);
+
 // Guarda o número da página selecionada, começando em zero no Angular.
   protected pageIndex = 0;
 // Define quantos produtos serão exibidos por página inicialmente.
@@ -135,6 +149,33 @@ export class ProductList implements OnInit {
       });
 // Fecha o método ngOnInit.
   }
+
+  // Abre o formulário modal: sem argumento cadastra, com um produto edita.
+  protected openForm(product?: Product): void {
+// Abre o ProductForm e envia o produto (ou null) como dados do diálogo.
+    this.dialog
+      .open<ProductForm, Product | null, Product>(ProductForm, {
+        // Define a largura do modal e evita que estoure em telas pequenas.
+        width: '520px',
+        maxWidth: '95vw',
+        // Impede fechar clicando fora, para não perder o que foi digitado.
+        disableClose: true,
+        // Envia o produto a editar, ou null quando for um cadastro novo.
+        data: product ?? null,
+      })
+      // Aguarda o fechamento do modal.
+      .afterClosed()
+      // Encerra a inscrição se o componente sair da tela.
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      // Se o formulário devolveu um produto salvo, recarrega a tabela.
+      .subscribe((saved) => {
+        if (saved) {
+          this.loadProducts();
+        }
+      });
+// Fecha o método openForm.
+  }
+  
 // Recebe o campo e a direção escolhidos no cabeçalho da tabela.
   protected onSortChange(sort: Sort): void {
 // Procura o campo solicitado entre os campos permitidos.
