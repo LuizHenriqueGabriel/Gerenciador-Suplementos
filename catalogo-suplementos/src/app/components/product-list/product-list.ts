@@ -1,5 +1,9 @@
 // Importa o serviço que abre janelas modais (diálogos) do Angular Material.
 import { MatDialog } from '@angular/material/dialog';
+
+//linha alterada
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+
 // Importa os ícones do Angular Material usados no botão de novo suplemento.
 import { MatIconModule } from '@angular/material/icon';
 // Importa o formulário modal de cadastro e edição.
@@ -70,6 +74,10 @@ import { debounceTime, distinctUntilChanged, map } from 'rxjs';
     MatTableModule,
         
     MatSortModule,
+
+    //linha alterada
+    MatSnackBarModule,
+
   ],
 
 // Aponta para o arquivo HTML deste componente.
@@ -121,6 +129,9 @@ export class ProductList implements OnInit {
 
   // Pede ao Angular o serviço que abre os diálogos (modais).
   private readonly dialog = inject(MatDialog);
+
+  //linha alterada
+  private readonly snackBar = inject(MatSnackBar);
 
 // Guarda o número da página selecionada, começando em zero no Angular.
   protected pageIndex = 0;
@@ -187,6 +198,10 @@ export class ProductList implements OnInit {
       // Se o formulário devolveu um produto salvo, recarrega a tabela.
       .subscribe((saved) => {
         if (saved) {
+
+          //linha alterada
+          this.snackBar.open(product ? 'Suplemento atualizado com sucesso.' : 'Suplemento cadastrado com sucesso.', 'Fechar', { duration: 3000 });
+
           this.loadProducts();
         }
       });
@@ -226,6 +241,10 @@ export class ProductList implements OnInit {
   private deleteProduct(id: number): void {
     this.productService.delete(id).subscribe({
       next: () => {
+
+        //linha alterada
+        this.snackBar.open('Suplemento excluído com sucesso.', 'Fechar', { duration: 3000 });
+
         // Se apagou o único item de uma página que não é a primeira, volta uma página.
         if (this.dataSource.length === 1 && this.pageIndex > 0) {
           this.pageIndex -= 1;
@@ -235,6 +254,10 @@ export class ProductList implements OnInit {
       },
       error: (error: unknown) => {
         console.error('Erro ao excluir o suplemento:', error);
+
+        //linha alterada
+        this.snackBar.open('Não foi possível excluir. Verifique se a API está rodando.', 'Fechar', { duration: 3000 });
+
         this.errorMessage = 'Não foi possível excluir o suplemento. Verifique se a API está rodando.';
       },
     });
@@ -319,6 +342,10 @@ export class ProductList implements OnInit {
       error: (error: unknown) => {
 // Registra os detalhes do erro no console para ajudar a investigá-lo.
         console.error('Erro ao carregar os suplementos:', error);
+
+        //linha alterada
+        this.snackBar.open('Não foi possível carregar os suplementos. Verifique se a API está rodando.', 'Fechar', { duration: 3000 });
+
 // Define uma mensagem visível para a pessoa usuária.
         this.errorMessage = 'Não foi possível carregar os suplementos. Verifique se a API está rodando.';
 // Esconde a mensagem de carregamento depois do erro.
