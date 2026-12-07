@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { registerLocaleData } from '@angular/common';
+import localePt from '@angular/common/locales/pt';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { MatDialog } from '@angular/material/dialog';
@@ -9,6 +11,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { of } from 'rxjs';
 
 import { ProductList } from './product-list';
+
+registerLocaleData(localePt, 'pt-BR');
 
 describe('ProductList', () => {
   let component: ProductList;
@@ -52,6 +56,22 @@ describe('ProductList', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('encerra o carregamento e renderiza os produtos retornados', async () => {
+    const product = { id: 1, name: 'Whey Protein', description: 'Proteína', price: 119.9, category: 'Proteínas' };
+
+    component['loadProducts']();
+    http
+      .expectOne((req) => req.url.endsWith('/products'))
+      .flush([product], { headers: { 'X-Total-Count': '1' } });
+
+    await fixture.whenStable();
+
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).not.toContain('Carregando suplementos...');
+    expect(text).toContain('Whey Protein');
+    expect(text).toContain('R$');
   });
 
   it('abre o formulário modal ao pedir um novo suplemento', () => {
@@ -141,7 +161,7 @@ describe('ProductList', () => {
   });
 
   //linha alterada
-  it('exibe erro se o carregamento da lista falhar', () => {
+  it('exibe erro se o carregamento da lista falhar', async () => {
 
     //linha alterada
     component['loadProducts']();
@@ -149,8 +169,11 @@ describe('ProductList', () => {
     //linha alterada
     http.expectOne((req) => req.url.endsWith('/products')).flush('erro', { status: 500, statusText: 'Server Error' });
 
+    await fixture.whenStable();
+
     //linha alterada
     expect(snackBarOpen).toHaveBeenCalledWith('Não foi possível carregar os suplementos. Verifique se a API está rodando.', 'Fechar', { duration: 3000 });
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Não foi possível carregar os suplementos.');
   });
 
   it('não exclui nada quando a pessoa cancela', () => {

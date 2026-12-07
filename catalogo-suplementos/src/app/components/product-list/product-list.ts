@@ -21,7 +21,7 @@ import { Product, ProductQuery } from '../../models/product';
 import { CurrencyPipe } from '@angular/common';
 
 // Importa os recursos Angular para componente, ciclo de vida, injeção e limpeza.
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, inject, OnInit } from '@angular/core';
 
 // Importa a integração de formulários reativos com o Angular.
 import { ReactiveFormsModule, FormControl } from '@angular/forms';
@@ -92,6 +92,7 @@ import { debounceTime, distinctUntilChanged, map } from 'rxjs';
 export class ProductList implements OnInit {
 // Pede ao Angular uma instância pronta do serviço de produtos.
   private readonly productService = inject(ProductService);
+  private readonly changeDetectorRef = inject(ChangeDetectorRef);
 // Permite encerrar a inscrição da busca quando o componente for destruído.
   private readonly destroyRef = inject(DestroyRef);
 // Controla o texto digitado no campo de busca.
@@ -259,6 +260,7 @@ export class ProductList implements OnInit {
         this.snackBar.open('Não foi possível excluir. Verifique se a API está rodando.', 'Fechar', { duration: 3000 });
 
         this.errorMessage = 'Não foi possível excluir o suplemento. Verifique se a API está rodando.';
+        this.changeDetectorRef.markForCheck();
       },
     });
     // Fecha o método deleteProduct.
@@ -304,6 +306,7 @@ export class ProductList implements OnInit {
     this.loading = true;
 // Limpa uma mensagem de erro antiga antes de tentar novamente.
     this.errorMessage = '';
+    this.changeDetectorRef.markForCheck();
 // Prepara os parâmetros de paginação para a API.
     const query: ProductQuery = {
 // A API começa as páginas em 1, mas o paginador Angular começa em 0.
@@ -336,6 +339,7 @@ export class ProductList implements OnInit {
         this.totalItems = result.total;
 // Esconde a mensagem de carregamento depois da resposta.
         this.loading = false;
+        this.changeDetectorRef.markForCheck();
 // Fecha o tratamento da resposta bem-sucedida.
       },
 // Executa este trecho se a API responder com erro.
@@ -350,6 +354,7 @@ export class ProductList implements OnInit {
         this.errorMessage = 'Não foi possível carregar os suplementos. Verifique se a API está rodando.';
 // Esconde a mensagem de carregamento depois do erro.
         this.loading = false;
+        this.changeDetectorRef.markForCheck();
 // Fecha o tratamento do erro.
       },
 // Fecha as opções da inscrição na resposta do serviço.
