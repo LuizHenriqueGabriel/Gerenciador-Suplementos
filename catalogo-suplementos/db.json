@@ -1,11 +1,11 @@
 {
   "products": [
     {
-      "id": 1,
       "name": "Whey Protein Concentrado 1kg",
       "description": "Proteína concentrada do soro do leite - Sabor Chocolate",
       "price": 119.9,
-      "category": "Proteínas"
+      "category": "Proteínas",
+      "id": 1
     },
     {
       "id": 2,
@@ -20,6 +20,41 @@
       "description": "Suplemento energético com cafeína e beta-alanina - Sabor Melancia",
       "price": 109.9,
       "category": "Pré-Treino"
+    },
+    {
+      "name": "Whey Protein Concentrado Chocolate 900g",
+      "description": "Whey Protein Max Titanium",
+      "price": 183.9,
+      "category": "Proteínas",
+      "id": 4
+    },
+    {
+      "name": "Coenzima Q10 + Vitamina E 60 Capsulas",
+      "description": "Suplemento alimentar em capsulas",
+      "price": 79.99,
+      "category": "Vitaminas",
+      "id": 5
+    },
+    {
+      "name": "Glutamina 250g Growfh",
+      "description": "Suplemento alimentar em pó",
+      "price": 59.9,
+      "category": "Aminoácidos",
+      "id": 6
+    },
+    {
+      "name": "Cafeína 200mg 60 cápsulas Growfh",
+      "description": "Suplementos alimentar em cápsulas",
+      "price": 31.99,
+      "category": "Termogênicos",
+      "id": 7
+    },
+    {
+      "name": "Pré-Treino Prime MD 300g",
+      "description": "Suplemento alimentar em pó",
+      "price": 119.99,
+      "category": "Pré-Treino",
+      "id": 8
     }
   ]
 }
