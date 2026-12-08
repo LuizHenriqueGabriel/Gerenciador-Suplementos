@@ -1,18 +1,162 @@
-/* Empilha os campos do formulário. */
-.form-content {
+
+/* Cabeçalho do modal */
+.dialog-header {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  margin: 0;
+}
+
+/* Remove o espaçamento padrão do título do MatDialog */
+.dialog-header::before {
+  display: none;
+}
+
+/* Organização do título e do ícone */
+.dialog-title-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   min-width: 0;
 }
 
-/* Faz cada campo ocupar toda a largura do modal. */
-mat-form-field {
-  width: 100%;
+/* Ícone do cabeçalho */
+.dialog-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  background: var(--mat-sys-primary-container);
+  color: var(--mat-sys-primary);
+  border-radius: 12px;
 }
 
-/* Mensagem de erro vinda da API. */
-.error-message {
-  color: #b3261e;
+/* Título do formulário */
+.dialog-title-text h2 {
+  font: var(--mat-sys-title-large);
+  color: var(--mat-sys-on-surface);
+  margin: 0 0 6px;
+}
+
+/* Subtítulo do formulário */
+.dialog-title-text p {
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-on-surface-variant);
   margin: 0;
+}
+
+/* Botão de fechar */
+.close-button {
+  flex-shrink: 0;
+}
+
+/* Área dos campos do formulário */
+.form-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 24px;
+}
+
+/* Largura dos campos */
+mat-form-field {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Categoria e preço lado a lado */
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Campo de descrição */
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* Informação dos campos obrigatórios */
+.required-info {
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-on-surface-variant);
+  margin: 0;
+}
+
+/* Mensagem de erro da API */
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  margin: 0;
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+  border-radius: 8px;
+  font: var(--mat-sys-body-small);
+}
+
+/* Ícone da mensagem de erro */
+.error-message mat-icon {
+  flex-shrink: 0;
+}
+
+/* Área dos botões */
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 20px 24px;
+}
+
+/* Indicador de salvamento */
+.save-button mat-spinner {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+/* Responsividade para celulares */
+@media (max-width: 600px) {
+
+  .dialog-header {
+    padding: 16px;
+    gap: 8px;
+  }
+
+  .dialog-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .dialog-title-text h2 {
+    font: var(--mat-sys-title-medium);
+  }
+
+  .form-content {
+    padding: 16px;
+    gap: 8px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .dialog-actions {
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .cancel-button,
+  .save-button {
+    width: 100%;
+    margin: 0;
+  }
 }

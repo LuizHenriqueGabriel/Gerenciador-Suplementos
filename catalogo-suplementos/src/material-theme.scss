@@ -1,38 +1,152 @@
-// Include theming for Angular Material with `mat.theme()`.
-// This Sass mixin will define CSS variables that are used for styling Angular Material
-// components according to the Material 3 design spec.
-// Learn more about theming and how to use it for your application's
-// custom components at https://material.angular.dev/guide/theming
+
+// Importação dos recursos de tematização do Angular Material.
 @use '@angular/material' as mat;
 
+// Configuração principal do tema.
 html {
   height: 100%;
-  @include mat.theme(
-    (
-      color: (
-        primary: mat.$blue-palette,
-        tertiary: mat.$blue-palette,
-      ),
-      typography: Roboto,
-      density: 0,
-    )
-  );
+
+  @include mat.theme((
+    color: (
+      primary: mat.$green-palette,
+      tertiary: mat.$chartreuse-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+
+  // Identidade visual do Agro+.
+  @include mat.theme-overrides((
+    primary: #3f783b,
+    on-primary: #ffffff,
+    primary-container: #e5f2db,
+    on-primary-container: #17251f,
+
+    tertiary: #a3e635,
+    on-tertiary: #17251f,
+
+    surface: #ffffff,
+    on-surface: #17251f,
+    surface-container: #f1f5f9,
+    on-surface-variant: #475569,
+
+    outline: #94a3b8,
+    outline-variant: #e2e8f0,
+
+    error: #dc2626,
+    on-error: #ffffff,
+    error-container: #fef2f2,
+    on-error-container: #b3261e,
+  ));
 }
 
+// Configuração global da página.
 body {
-  // Default the application to a light color theme. This can be changed to
-  // `dark` to enable the dark color theme, or to `light dark` to defer to the
-  // user's system settings.
   color-scheme: light;
-
-  // Set a default background, font and text colors for the application using
-  // Angular Material's system-level CSS variables. Learn more about these
-  // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface); 
+  background-color: var(--mat-sys-surface-container);
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
-
-  // Reset the user agent margin.
   margin: 0;
   height: 100%;
+}
+
+// Cabeçalho principal.
+.topbar {
+  @include mat.toolbar-overrides((
+    container-background-color: var(--mat-sys-surface),
+    container-text-color: var(--mat-sys-on-surface),
+  ));
+}
+
+// Menu lateral.
+.sidebar {
+  @include mat.sidenav-overrides((
+    container-background-color: #17251f,
+    container-text-color: #ffffff,
+    container-shape: 0px,
+  ));
+
+  // Itens de navegação.
+  @include mat.list-overrides((
+    list-item-label-text-color: #ffffff,
+    list-item-leading-icon-color: #a3e635,
+    list-item-hover-label-text-color: #ffffff,
+    list-item-hover-leading-icon-color: #a3e635,
+    list-item-hover-state-layer-color: #ffffff,
+    active-indicator-color: #304b37,
+    active-indicator-shape: 8px,
+  ));
+
+  // Separadores do menu.
+  @include mat.divider-overrides((
+    color: #35483b,
+  ));
+}
+
+// Painel de suplementos.
+.products-panel {
+
+  // Card de gerenciamento.
+  @include mat.card-overrides((
+    outlined-container-color: var(--mat-sys-surface),
+    outlined-outline-color: var(--mat-sys-outline-variant),
+    outlined-container-shape: 12px,
+  ));
+
+  // Tabela de suplementos.
+  @include mat.table-overrides((
+    background-color: var(--mat-sys-surface),
+    header-headline-color: var(--mat-sys-on-surface),
+    row-item-label-text-color: var(--mat-sys-on-surface),
+    row-item-outline-color: var(--mat-sys-outline-variant),
+    header-container-height: 56px,
+    row-item-container-height: 64px,
+  ));
+
+  // Paginação.
+  @include mat.paginator-overrides((
+    container-background-color: var(--mat-sys-surface),
+    container-text-color: var(--mat-sys-on-surface-variant),
+  ));
+
+  // Etiquetas de categorias.
+  @include mat.chips-overrides((
+    elevated-container-color: var(--mat-sys-primary-container),
+    label-text-color: var(--mat-sys-on-primary-container),
+    outline-color: var(--mat-sys-outline-variant),
+  ));
+}
+
+// Botão de edição.
+.edit-button {
+  @include mat.icon-button-overrides((
+    icon-color: var(--mat-sys-primary),
+    state-layer-color: var(--mat-sys-primary),
+  ));
+}
+
+// Botão de exclusão.
+.delete-button {
+  @include mat.icon-button-overrides((
+    icon-color: var(--mat-sys-error),
+    state-layer-color: var(--mat-sys-error),
+  ));
+}
+
+// Notificações de sucesso.
+.snackbar-success {
+  @include mat.snack-bar-overrides((
+    container-color: var(--mat-sys-primary),
+    supporting-text-color: var(--mat-sys-on-primary),
+    button-color: var(--mat-sys-on-primary),
+  ));
+}
+
+// Notificações de erro.
+.snackbar-error {
+  @include mat.snack-bar-overrides((
+    container-color: var(--mat-sys-error),
+    supporting-text-color: var(--mat-sys-on-error),
+    button-color: var(--mat-sys-on-error),
+  ));
 }

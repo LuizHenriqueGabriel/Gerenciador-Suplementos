@@ -21,6 +21,17 @@ import { Product } from '../../models/product';
 // Importa o serviço que conversa com a API de produtos.
 import { ProductService } from '../../services/product';
 
+import { MatIconModule } from '@angular/material/icon';
+
+// Importa os separadores do Angular Material.
+import { MatDividerModule } from '@angular/material/divider';
+
+// Importa as dicas de identificação dos botões.
+import { MatTooltipModule } from '@angular/material/tooltip';
+
+// Importa o indicador de carregamento.
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+
 // Categorias oferecidas no formulário (as mesmas usadas no db.json e novas opções).
 export const PRODUCT_CATEGORIES = [
   'Proteínas',
@@ -41,10 +52,12 @@ export const PRODUCT_CATEGORIES = [
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
-
     //linha alterada
     MatSnackBarModule,
-
+    MatIconModule,
+    MatDividerModule,
+    MatTooltipModule,
+    MatProgressSpinnerModule
   ],
   templateUrl: './product-form.html',
   styleUrl: './product-form.css',

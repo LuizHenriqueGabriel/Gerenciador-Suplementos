@@ -4,42 +4,136 @@
   height: 100dvh;
 }
 
+/* Cabeçalho */
 .topbar {
-  background: var(--mat-sys-primary);
-  color: var(--mat-sys-on-primary);
-  gap: 8px;
+  gap: 12px;
   z-index: 2;
+  box-shadow: var(--mat-sys-level1);
 }
 
 .title {
-  font-weight: 500;
+  font: var(--mat-sys-title-large);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .spacer {
   flex: 1 1 auto;
 }
 
+/* Container principal */
 .container {
   flex: 1;
+  min-height: 0;
 }
 
+/* Menu lateral */
 .sidebar {
   width: 240px;
 }
 
+/* Opções do menu */
+.sidebar a {
+  margin: 6px 10px;
+  width: calc(100% - 20px);
+}
+
+/* Área de conteúdo */
 .content {
   padding: 24px;
+  background: var(--mat-sys-surface-container);
 }
 
-/* Aplica espaçamentos menores quando a tela tem até 600 pixels de largura. */
+/* Identidade visual */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 20px;
+}
+
+.brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  background: var(--mat-sys-tertiary);
+  color: var(--mat-sys-on-tertiary);
+  border-radius: 10px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.brand-plus {
+  color: var(--mat-sys-tertiary);
+}
+
+.brand-subtitle {
+  font: var(--mat-sys-label-small);
+  letter-spacing: 2px;
+  color: var(--mat-sys-tertiary);
+}
+
+/* Identificação do menu */
+.menu-label {
+  padding: 24px 20px 8px;
+  font: var(--mat-sys-label-small);
+  letter-spacing: 1.5px;
+  color: #a3b5a9;
+}
+
+/* Ícone do perfil */
+.profile-icon {
+  color: var(--mat-sys-primary);
+  font-size: 30px;
+  width: 30px;
+  height: 30px;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+/* Rodapé */
+.sidebar-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.footer-text {
+  padding: 20px;
+  color: #a3b5a9;
+  font: var(--mat-sys-body-small);
+}
+
+.footer-text p {
+  margin: 0 0 6px;
+}
+
+/* Responsividade */
 @media (max-width: 600px) {
-  /* Seleciona a área de conteúdo do painel. */
   .content {
-    /* Reduz o espaço ao redor da página em telas de celular. */
     padding: 16px;
   }
-}
 
-.active {
-  background: var(--mat-sys-secondary-container);
+  .title {
+    font: var(--mat-sys-title-medium);
+  }
+
+  .sidebar {
+    width: 220px;
+  }
 }

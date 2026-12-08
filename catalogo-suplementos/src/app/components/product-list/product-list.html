@@ -1,109 +1,271 @@
-<!-- Agrupa os elementos da tela de produtos. -->
+
+<!-- Área principal de gerenciamento dos suplementos. -->
 <section class="product-list">
-<!-- Agrupa o título e o botão de cadastro na mesma linha. -->
+
+  <!-- Cabeçalho da página. -->
   <div class="header">
-<!-- Mostra o título principal da tela. -->
-    <h1>Suplementos Agro+</h1>
-<!-- Abre o formulário modal para cadastrar um novo suplemento. -->
-    <button mat-flat-button type="button" (click)="openForm()">
+
+    <div class="header-text">
+      <h1>Suplementos Agro+</h1>
+      <p>Gerencie seu catálogo de suplementos.</p>
+    </div>
+
+    <!-- Botão de cadastro. -->
+    <button
+      mat-flat-button
+      type="button"
+      class="add-button"
+      (click)="openForm()">
+
       <mat-icon>add</mat-icon>
       Novo suplemento
+
     </button>
-<!-- Fecha a linha do cabeçalho. -->
+
   </div>
-<!-- Cria o campo de busca que atualiza os resultados após a digitação. -->
-  <mat-form-field appearance="outline" class="search-field">
-<!-- Mostra o rótulo do campo de busca. -->
-    <mat-label>Buscar por nome ou categoria</mat-label>
-<!-- Cria a caixa de texto e conecta seu valor ao controle do componente. -->
-    <input matInput type="search" [formControl]="searchControl" placeholder="Ex.: Whey ou Proteínas" />
-<!-- Fecha o campo de formulário. -->
-  </mat-form-field>
-<!-- Verifica se a aplicação ainda está esperando a resposta da API. -->
-  @if (loading) {
-<!-- Mostra uma mensagem enquanto os dados são carregados. -->
-    <p class="status-message" role="status">Carregando suplementos...</p>
-<!-- Fecha a condição de carregamento. -->
-  }
-<!-- Verifica se ocorreu um erro na requisição. -->
-  @if (errorMessage) {
-<!-- Mostra a mensagem de erro para a pessoa usuária. -->
-    <p class="error-message" role="alert">{{ errorMessage }}</p>
-<!-- Fecha a condição de erro. -->
-  }
-<!-- Verifica se o carregamento terminou sem erro e sem produtos. -->
-  @if (!loading && !errorMessage && dataSource.length === 0) {
-<!-- Informa que a API não retornou produtos. -->
-    <p class="status-message">Nenhum suplemento encontrado.</p>
-<!-- Fecha a condição de lista vazia. -->
-  }
-<!-- Cria uma área que pode rolar horizontalmente em telas pequenas. -->
-  <div class="table-container">
-<!-- Cria a tabela, conecta os dados e ativa a ordenação dos cabeçalhos. -->
-    <table mat-table [dataSource]="dataSource" matSort (matSortChange)="onSortChange($event)" class="product-table">
-<!-- Define a coluna do identificador do produto. -->
-      <ng-container matColumnDef="id">
-<!-- Define o cabeçalho da coluna de identificador. -->
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
-<!-- Exibe o identificador do produto na linha atual. -->
-        <td mat-cell *matCellDef="let product">{{ product.id }}</td>
-<!-- Fecha a definição da coluna de identificador. -->
-      </ng-container>
-<!-- Define a coluna do nome do produto. -->
-      <ng-container matColumnDef="name">
-<!-- Define o cabeçalho da coluna de nome. -->
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>Nome</th>
-<!-- Exibe o nome do produto na linha atual. -->
-        <td mat-cell *matCellDef="let product">{{ product.name }}</td>
-<!-- Fecha a definição da coluna de nome. -->
-      </ng-container>
-<!-- Define a coluna da descrição do produto. -->
-      <ng-container matColumnDef="description">
-<!-- Define o cabeçalho da coluna de descrição. -->
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>Descrição</th>
-<!-- Exibe a descrição do produto na linha atual. -->
-        <td mat-cell *matCellDef="let product">{{ product.description }}</td>
-<!-- Fecha a definição da coluna de descrição. -->
-      </ng-container>
-<!-- Define a coluna da categoria do produto. -->
-      <ng-container matColumnDef="category">
-<!-- Define o cabeçalho da coluna de categoria. -->
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>Categoria</th>
-<!-- Exibe a categoria do produto na linha atual. -->
-        <td mat-cell *matCellDef="let product">{{ product.category }}</td>
-<!-- Fecha a definição da coluna de categoria. -->
-      </ng-container>
-<!-- Define a coluna do preço do produto. -->
-      <ng-container matColumnDef="price">
-<!-- Define o cabeçalho da coluna de preço. -->
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>Preço</th>
-<!-- Formata e exibe o preço como moeda brasileira. -->
-        <td mat-cell *matCellDef="let product">{{ product.price | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</td>
-<!-- Fecha a definição da coluna de preço. -->
-      </ng-container>
-<!-- Define a coluna reservada para os botões de ação. -->
-      <ng-container matColumnDef="actions">
-<!-- Define o cabeçalho da coluna de ações. -->
-        <th mat-header-cell *matHeaderCellDef>Ações</th>
-<!-- Cria a célula que conterá os botões do produto. -->
-        <td mat-cell *matCellDef="let product">
-<!-- Mostra o botão de editar desativado nesta etapa. -->
-        <button mat-button type="button" (click)="openForm(product)">Editar</button>
-<!-- Abre o modal de confirmação para excluir o produto da linha. -->
-          <button mat-button type="button" (click)="onDelete(product)">Excluir</button>
-<!-- Fecha a célula de ações. -->
-        </td>
-<!-- Fecha a definição da coluna de ações. -->
-      </ng-container>
-<!-- Desenha o cabeçalho usando os nomes de displayedColumns. -->
-      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-<!-- Desenha uma linha para cada produto recebido. -->
-      <tr mat-row *matRowDef="let product; columns: displayedColumns"></tr>
-<!-- Fecha a tabela. -->
-    </table>
-<!-- Fecha a área rolável da tabela. -->
-  </div>
-<!-- Cria o paginador e conecta seu estado à lista de produtos. -->
-  <mat-paginator [length]="totalItems" [pageIndex]="pageIndex" [pageSize]="pageSize" [pageSizeOptions]="[2, 5, 10]" showFirstLastButtons (page)="onPageChange($event)" aria-label="Navegação entre páginas de suplementos"></mat-paginator>
-<!-- Fecha a seção da tela de produtos. -->
+
+  <!-- Painel de gerenciamento com Angular Material. -->
+  <mat-card appearance="outlined" class="products-panel">
+
+    <mat-card-content>
+
+      <!-- Área de busca. -->
+      <div class="filters">
+
+        <mat-form-field appearance="outline" class="search-field">
+
+          <mat-label>Buscar por nome ou categoria</mat-label>
+
+          <mat-icon matPrefix>search</mat-icon>
+
+          <input
+            matInput
+            type="search"
+            [formControl]="searchControl"
+            placeholder="Ex.: Whey ou Proteínas"
+          />
+
+        </mat-form-field>
+
+      </div>
+
+      <!-- Indicador de carregamento. -->
+      @if (loading) {
+
+        <div class="status-message" role="status">
+
+          <mat-spinner diameter="40"></mat-spinner>
+
+          <span>Carregando suplementos...</span>
+
+        </div>
+
+      }
+
+      <!-- Mensagem de erro. -->
+      @if (errorMessage) {
+
+        <div class="error-message" role="alert">
+
+          <mat-icon>error_outline</mat-icon>
+
+          <span>{{ errorMessage }}</span>
+
+        </div>
+
+      }
+
+      <!-- Mensagem de lista vazia. -->
+      @if (!loading && !errorMessage && dataSource.length === 0) {
+
+        <div class="empty-state">
+
+          <mat-icon>inventory_2</mat-icon>
+
+          <h3>Nenhum suplemento encontrado</h3>
+
+          <p>
+            Tente realizar uma nova busca ou cadastrar um suplemento.
+          </p>
+
+        </div>
+
+      }
+
+      <!-- Área responsiva da tabela. -->
+      <div class="table-container">
+
+        <table
+          mat-table
+          [dataSource]="dataSource"
+          matSort
+          (matSortChange)="onSortChange($event)"
+          class="product-table">
+
+          <!-- Coluna ID. -->
+          <ng-container matColumnDef="id">
+
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>
+              ID
+            </th>
+
+            <td mat-cell *matCellDef="let product">
+
+              <span class="product-id">
+                #{{ product.id }}
+              </span>
+
+            </td>
+
+          </ng-container>
+
+          <!-- Coluna nome. -->
+          <ng-container matColumnDef="name">
+
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>
+              Nome
+            </th>
+
+            <td mat-cell *matCellDef="let product">
+
+              <span class="product-name">
+                {{ product.name }}
+              </span>
+
+            </td>
+
+          </ng-container>
+
+          <!-- Coluna descrição. -->
+          <ng-container matColumnDef="description">
+
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>
+              Descrição
+            </th>
+
+            <td mat-cell *matCellDef="let product">
+
+              <span class="product-description">
+                {{ product.description }}
+              </span>
+
+            </td>
+
+          </ng-container>
+
+          <!-- Coluna categoria. -->
+          <ng-container matColumnDef="category">
+
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>
+              Categoria
+            </th>
+
+            <td mat-cell *matCellDef="let product">
+
+              <mat-chip-set aria-label="Categoria do suplemento">
+
+                <mat-chip>
+                  {{ product.category }}
+                </mat-chip>
+
+              </mat-chip-set>
+
+            </td>
+
+          </ng-container>
+
+          <!-- Coluna preço. -->
+          <ng-container matColumnDef="price">
+
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>
+              Preço
+            </th>
+
+            <td mat-cell *matCellDef="let product">
+
+              <span class="product-price">
+                {{ product.price | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}
+              </span>
+
+            </td>
+
+          </ng-container>
+
+          <!-- Coluna de ações. -->
+          <ng-container matColumnDef="actions">
+
+            <th mat-header-cell *matHeaderCellDef>
+              Ações
+            </th>
+
+            <td mat-cell *matCellDef="let product">
+
+              <div class="actions">
+
+                <!-- Editar suplemento. -->
+                <button
+                  mat-icon-button
+                  type="button"
+                  class="edit-button"
+                  aria-label="Editar suplemento"
+                  matTooltip="Editar suplemento"
+                  (click)="openForm(product)">
+
+                  <mat-icon>edit</mat-icon>
+
+                </button>
+
+                <!-- Excluir suplemento. -->
+                <button
+                  mat-icon-button
+                  type="button"
+                  class="delete-button"
+                  aria-label="Excluir suplemento"
+                  matTooltip="Excluir suplemento"
+                  (click)="onDelete(product)">
+
+                  <mat-icon>delete_outline</mat-icon>
+
+                </button>
+
+              </div>
+
+            </td>
+
+          </ng-container>
+
+          <!-- Renderização das colunas e linhas. -->
+          <tr
+            mat-header-row
+            *matHeaderRowDef="displayedColumns">
+          </tr>
+
+          <tr
+            mat-row
+            *matRowDef="let product; columns: displayedColumns">
+          </tr>
+
+        </table>
+
+      </div>
+
+    </mat-card-content>
+
+    <!-- Separador da paginação. -->
+    <mat-divider></mat-divider>
+
+    <!-- Paginação dos suplementos. -->
+    <mat-paginator
+      [length]="totalItems"
+      [pageIndex]="pageIndex"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="[2, 5, 10]"
+      showFirstLastButtons
+      (page)="onPageChange($event)"
+      aria-label="Navegação entre páginas de suplementos">
+
+    </mat-paginator>
+
+  </mat-card>
+
 </section>

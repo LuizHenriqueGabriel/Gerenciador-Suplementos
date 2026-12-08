@@ -50,6 +50,16 @@ import { ProductService } from '../../services/product';
 // Importa operadores para atrasar, normalizar e evitar buscas repetidas.
 import { debounceTime, distinctUntilChanged, map } from 'rxjs';
 
+import { MatCardModule } from '@angular/material/card';
+
+import { MatChipsModule } from '@angular/material/chips';
+
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+
+import { MatTooltipModule } from '@angular/material/tooltip';
+
+import { MatDividerModule } from '@angular/material/divider';
+
 // Configura esta classe como um componente Angular.
 @Component({
 
@@ -77,6 +87,16 @@ import { debounceTime, distinctUntilChanged, map } from 'rxjs';
 
     //linha alterada
     MatSnackBarModule,
+
+    MatCardModule,
+    
+    MatChipsModule,
+    
+    MatProgressSpinnerModule,
+
+    MatTooltipModule,
+
+    MatDividerModule,
 
   ],
 

@@ -1,82 +1,185 @@
-/* Seleciona o elemento que agrupa a tela de produtos. */
+
+/* Área principal da página */
 .product-list {
-  /* Define a largura máxima do conteúdo da tela. */
   max-width: 1200px;
-  /* Permite que o conteúdo encolha junto com telas estreitas. */
   width: 100%;
-  /* Evita que o conteúdo force a página a ficar mais larga. */
   min-width: 0;
-  /* Centraliza o conteúdo quando houver espaço sobrando. */
   margin: 0 auto;
 }
 
-/* Alinha o título e o botão de novo suplemento na mesma linha. */
+/* Cabeçalho da página */
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  /* Permite quebrar a linha em telas estreitas. */
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+/* Título principal */
+.header-text h1 {
+  font: var(--mat-sys-headline-large);
+  font-weight: 700;
+  color: var(--mat-sys-on-surface);
+  margin: 0 0 8px;
+}
+
+/* Subtítulo */
+.header-text p {
+  font: var(--mat-sys-body-medium);
+  color: var(--mat-sys-on-surface-variant);
+  margin: 0;
+}
+
+/* Painel principal */
+.products-panel {
+  min-width: 0;
+}
+
+mat-card-content {
+  padding-top: 24px;
+}
+
+/* Área dos filtros */
+.filters {
+  display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 16px;
 }
 
-
-/* Seleciona o campo de busca. */
+/* Campo de busca */
 .search-field {
-  /* Permite que o campo use a largura disponível. */
   width: 100%;
-  /* Evita que o campo fique largo demais em telas grandes. */
   max-width: 420px;
 }
-/* Seleciona a área ao redor da tabela. */
+
+/* Área responsiva da tabela */
 .table-container {
-  /* Restringe a área rolável à largura disponível. */
+  width: 100%;
   max-width: 100%;
-  /* Faz o contêiner acompanhar a largura da tela. */
-  width: 100%;
-  /* Permite rolagem horizontal se a tabela não couber na tela. */
   overflow-x: auto;
-  /* Mantém a rolagem horizontal dentro da tabela. */
   overscroll-behavior-x: contain;
-  /* Deixa a rolagem horizontal mais natural em dispositivos touch. */
-  -webkit-overflow-scrolling: touch;
-}
-/* Seleciona a tabela de produtos. */
-.product-table {
-  /* Faz a tabela ocupar toda a largura disponível. */
-  width: 100%;
-  /* Mantém uma largura mínima para preservar o espaço das colunas. */
-  min-width: 800px;
-}
-/* Mantém o paginador limitado à largura do conteúdo. */
-mat-paginator {
-  /* Faz o paginador ocupar a largura disponível. */
-  width: 100%;
-  /* Inclui bordas e espaçamentos na largura total do paginador. */
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 8px;
   box-sizing: border-box;
 }
-/* Estiliza as mensagens de carregamento e lista vazia. */
+
+/* Tabela de produtos */
+.product-table {
+  width: 100%;
+  min-width: 800px;
+}
+
+/* Efeito ao passar o mouse sobre uma linha */
+.product-table tr.mat-mdc-row:hover {
+  background: var(--mat-sys-surface-container-low);
+}
+
+/* Identificador do produto */
+.product-id {
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-body-small);
+}
+
+/* Nome do produto */
+.product-name {
+  font-weight: 600;
+}
+
+/* Descrição do produto */
+.product-description {
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-body-small);
+}
+
+/* Preço do suplemento */
+.product-price {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Área dos botões de ação */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Paginação */
+mat-paginator {
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* Mensagem de carregamento */
 .status-message {
-  /* Adiciona espaço acima e abaixo da mensagem. */
-  margin: 16px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
 }
-/* Estiliza a mensagem de erro. */
+
+/* Mensagem de erro */
 .error-message {
-  /* Usa uma cor vermelha para destacar o problema. */
-  color: #b3261e;
-  /* Adiciona espaço acima e abaixo da mensagem. */
+  display: flex;
+  align-items: center;
+  gap: 12px;
   margin: 16px 0;
+  padding: 16px;
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+  border-radius: 8px;
 }
-/* Ajusta os elementos da lista em telas de celular. */
+
+/* Estado de lista vazia */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.empty-state mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+}
+
+.empty-state h3 {
+  font: var(--mat-sys-title-medium);
+  color: var(--mat-sys-on-surface);
+  margin: 16px 0 8px;
+}
+
+.empty-state p {
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+}
+
+/* Responsividade para celulares */
 @media (max-width: 600px) {
-  /* Reduz o título para ele caber melhor na tela estreita. */
-  .product-list h1 {
-    /* Define um tamanho de título mais adequado para celular. */
-    font-size: 1.5rem;
+
+  .header {
+    align-items: stretch;
+    flex-direction: column;
+    margin-bottom: 20px;
   }
-  /* Permite que a busca use toda a largura disponível no celular. */
+
+  .header-text h1 {
+    font: var(--mat-sys-headline-small);
+    font-weight: 700;
+  }
+
+  .add-button {
+    width: 100%;
+  }
+
   .search-field {
-    /* Remove o limite de largura aplicado em telas maiores. */
     max-width: none;
   }
 }

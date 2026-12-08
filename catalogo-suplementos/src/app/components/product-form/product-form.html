@@ -1,14 +1,69 @@
-<!-- Título do modal muda conforme o modo (cadastro ou edição). -->
-<h2 mat-dialog-title>{{ isEdit ? 'Editar suplemento' : 'Novo suplemento' }}</h2>
 
-<!-- Formulário reativo; o Enter também envia (ngSubmit). -->
+<!-- Cabeçalho do modal de cadastro e edição. -->
+<div mat-dialog-title class="dialog-header">
+
+  <div class="dialog-title-content">
+
+    <div class="dialog-icon">
+      <mat-icon>
+        {{ isEdit ? 'edit' : 'add_box' }}
+      </mat-icon>
+    </div>
+
+    <div class="dialog-title-text">
+
+      <h2>
+        {{ isEdit ? 'Editar suplemento' : 'Novo suplemento' }}
+      </h2>
+
+      <p>
+        {{ isEdit
+          ? 'Atualize as informações do suplemento.'
+          : 'Preencha as informações do novo suplemento.' }}
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- Botão para fechar o modal. -->
+  <button
+    mat-icon-button
+    type="button"
+    mat-dialog-close
+    class="close-button"
+    matTooltip="Fechar formulário"
+    aria-label="Fechar formulário"
+    [disabled]="saving()">
+
+    <mat-icon>close</mat-icon>
+
+  </button>
+
+</div>
+
+<!-- Separador do cabeçalho. -->
+<mat-divider></mat-divider>
+
+<!-- Formulário reativo. -->
 <form [formGroup]="form" (ngSubmit)="save()">
+
   <mat-dialog-content class="form-content">
-    <!-- Nome -->
+
+    <!-- Nome do suplemento. -->
     <mat-form-field appearance="outline">
-      <mat-label>Nome</mat-label>
-      <input matInput formControlName="name" autocomplete="off" />
+
+      <mat-label>Nome do suplemento</mat-label>
+
+      <input
+        matInput
+        formControlName="name"
+        autocomplete="off"
+        placeholder="Ex.: Whey Protein"
+      />
+
       <mat-error>
+
         @if (form.controls.name.hasError('required')) {
           Informe o nome.
         } @else if (form.controls.name.hasError('minlength')) {
@@ -16,14 +71,25 @@
         } @else {
           O nome deve ter no máximo 80 caracteres.
         }
+
       </mat-error>
+
     </mat-form-field>
 
-    <!-- Descrição -->
+    <!-- Descrição do suplemento. -->
     <mat-form-field appearance="outline">
+
       <mat-label>Descrição</mat-label>
-      <textarea matInput formControlName="description" rows="3"></textarea>
+
+      <textarea
+        matInput
+        formControlName="description"
+        rows="4"
+        placeholder="Descreva as características do suplemento..."
+      ></textarea>
+
       <mat-error>
+
         @if (form.controls.description.hasError('required')) {
           Informe a descrição.
         } @else if (form.controls.description.hasError('minlength')) {
@@ -31,45 +97,131 @@
         } @else {
           A descrição deve ter no máximo 200 caracteres.
         }
+
       </mat-error>
+
     </mat-form-field>
 
-    <!-- Preço -->
-    <mat-form-field appearance="outline">
-      <mat-label>Preço</mat-label>
-      <span matTextPrefix>R$&nbsp;</span>
-      <input matInput type="number" step="0.01" min="0" formControlName="price" />
-      <mat-error>
-        @if (form.controls.price.hasError('required')) {
-          Informe o preço.
-        } @else {
-          O preço deve ser maior que zero.
-        }
-      </mat-error>
-    </mat-form-field>
+    <!-- Organiza categoria e preço na mesma linha. -->
+    <div class="form-row">
 
-    <!-- Categoria -->
-    <mat-form-field appearance="outline">
-      <mat-label>Categoria</mat-label>
-      <mat-select formControlName="category">
-        @for (category of categories; track category) {
-          <mat-option [value]="category">{{ category }}</mat-option>
-        }
-      </mat-select>
-      <mat-error>Selecione uma categoria.</mat-error>
-    </mat-form-field>
+      <!-- Categoria do suplemento. -->
+      <mat-form-field appearance="outline">
 
-    <!-- Erro vindo da API -->
+        <mat-label>Categoria</mat-label>
+
+        <mat-select formControlName="category">
+
+          @for (category of categories; track category) {
+
+            <mat-option [value]="category">
+              {{ category }}
+            </mat-option>
+
+          }
+
+        </mat-select>
+
+        <mat-error>
+          Selecione uma categoria.
+        </mat-error>
+
+      </mat-form-field>
+
+      <!-- Preço do suplemento. -->
+      <mat-form-field appearance="outline">
+
+        <mat-label>Preço</mat-label>
+
+        <span matTextPrefix>R$&nbsp;</span>
+
+        <input
+          matInput
+          type="number"
+          step="0.01"
+          min="0.01"
+          formControlName="price"
+          placeholder="0,00"
+        />
+
+        <mat-error>
+
+          @if (form.controls.price.hasError('required')) {
+            Informe o preço.
+          } @else {
+            O preço deve ser de pelo menos R$ 0,01.
+          }
+
+        </mat-error>
+
+      </mat-form-field>
+
+    </div>
+
+    <!-- Informação sobre os campos obrigatórios. -->
+    <p class="required-info">
+      * Campos obrigatórios
+    </p>
+
+    <!-- Mensagem de erro da API. -->
     @if (errorMessage()) {
-      <p class="error-message" role="alert">{{ errorMessage() }}</p>
+
+      <div class="error-message" role="alert">
+
+        <mat-icon>error_outline</mat-icon>
+
+        <span>{{ errorMessage() }}</span>
+
+      </div>
+
     }
+
   </mat-dialog-content>
 
-  <mat-dialog-actions align="end">
-    <!-- mat-dialog-close fecha o modal sem devolver nada. -->
-    <button mat-button type="button" mat-dialog-close [disabled]="saving()">Cancelar</button>
-    <button mat-flat-button type="submit" [disabled]="form.invalid || saving()">
-      {{ isEdit ? 'Salvar alterações' : 'Cadastrar' }}
+  <!-- Separador dos botões de ação. -->
+  <mat-divider></mat-divider>
+
+  <!-- Botões de ação do formulário. -->
+  <mat-dialog-actions align="end" class="dialog-actions">
+
+    <button
+      mat-stroked-button
+      type="button"
+      mat-dialog-close
+      class="cancel-button"
+      [disabled]="saving()">
+
+      Cancelar
+
     </button>
+
+    <button
+      mat-flat-button
+      type="submit"
+      class="save-button"
+      [disabled]="form.invalid || saving()">
+
+      @if (saving()) {
+
+        <mat-spinner
+          diameter="18"
+          aria-label="Salvando suplemento">
+        </mat-spinner>
+
+        Salvando...
+
+      } @else {
+
+        <mat-icon>check</mat-icon>
+
+        {{ isEdit
+          ? 'Salvar alterações'
+          : 'Cadastrar suplemento' }}
+
+      }
+
+    </button>
+
   </mat-dialog-actions>
+
 </form>
