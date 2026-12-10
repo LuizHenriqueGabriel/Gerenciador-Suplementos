@@ -69,12 +69,14 @@
 .brand-text {
   display: flex;
   flex-direction: column;
+  gap: 3px;
 }
 
 .brand-name {
   font-size: 30px;
   font-weight: 800;
   letter-spacing: 1px;
+  line-height: 1.1;
 }
 
 .brand-plus {
@@ -85,6 +87,7 @@
   font: var(--mat-sys-label-small);
   letter-spacing: 2px;
   color: var(--mat-sys-tertiary);
+  line-height: 1.2;
 }
 
 /* Identificação do menu */

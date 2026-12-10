@@ -5,7 +5,6 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 // Importa os recursos do diálogo (modal) do Angular Material.
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 
-//linha alterada
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 
 // Importa os botões do Angular Material.
@@ -66,7 +65,6 @@ export class ProductForm {
   // Serviço usado para gravar o produto na API.
   private readonly productService = inject(ProductService);
 
-  //linha alterada
   private readonly snackBar = inject(MatSnackBar);
 
   // Referência ao diálogo, usada para fechá-lo devolvendo o resultado.
@@ -138,7 +136,6 @@ export class ProductForm {
       error: (error: unknown) => {
         console.error('Erro ao salvar o suplemento:', error);
 
-        //linha alterada
         this.snackBar.open('Não foi possível salvar. Verifique se a API está rodando.', 'Fechar', { duration: 3000 });
 
         this.errorMessage.set('Não foi possível salvar. Verifique se a API está rodando.');

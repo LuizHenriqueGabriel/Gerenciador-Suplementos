@@ -2,10 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-
-//linha alterada
 import { MatSnackBar } from '@angular/material/snack-bar';
-
 import { ProductForm } from './product-form';
 import { Product } from '../../models/product';
 
@@ -13,13 +10,11 @@ describe('ProductForm', () => {
   let http: HttpTestingController;
   let close: ReturnType<typeof vi.fn>;
 
-  //linha alterada
   let snackBarOpen: ReturnType<typeof vi.fn>;
 
   async function setup(data: Product | null) {
     close = vi.fn();
 
-    //linha alterada
     snackBarOpen = vi.fn();
 
     await TestBed.configureTestingModule({
@@ -32,13 +27,10 @@ describe('ProductForm', () => {
 
       ],
 
-      //linha alterada
     })
 
-      //linha alterada
       .overrideComponent(ProductForm, { add: { providers: [{ provide: MatSnackBar, useValue: { open: snackBarOpen } }] } })
 
-      //linha alterada
       .compileComponents();
 
     http = TestBed.inject(HttpTestingController);
@@ -138,26 +130,19 @@ describe('ProductForm', () => {
     expect(component.errorMessage()).not.toBe('');
     expect(component.saving()).toBe(false);
 
-    //linha alterada
     expect(snackBarOpen).toHaveBeenCalledWith('Não foi possível salvar. Verifique se a API está rodando.', 'Fechar', { duration: 3000 });
   });
 
-  //linha alterada
   it('exibe snackbar de erro ao falhar a edição', async () => {
 
-    //linha alterada
     const component = await setup({ id: 3, name: 'Whey', description: 'Proteína', price: 99, category: 'Proteínas' });
 
-    //linha alterada
     component.save();
 
-    //linha alterada
     http.expectOne((r) => r.url.endsWith('/products/3')).flush('erro', { status: 500, statusText: 'Server Error' });
 
-    //linha alterada
     expect(snackBarOpen).toHaveBeenCalledWith('Não foi possível salvar. Verifique se a API está rodando.', 'Fechar', { duration: 3000 });
 
-    //linha alterada
     expect(close).not.toHaveBeenCalled();
   });
 });

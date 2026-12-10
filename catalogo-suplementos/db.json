@@ -15,11 +15,11 @@
       "category": "Aminoácidos"
     },
     {
-      "id": 3,
       "name": "Pré-Treino Haze 300g",
-      "description": "Suplemento energético com cafeína e beta-alanina - Sabor Melancia",
+      "description": "Suplemento energético com cafeína e beta-alanina - Sabor Laranja",
       "price": 109.9,
-      "category": "Pré-Treino"
+      "category": "Pré-Treino",
+      "id": 3
     },
     {
       "name": "Whey Protein Concentrado Chocolate 900g",
@@ -29,21 +29,14 @@
       "id": 4
     },
     {
-      "name": "Coenzima Q10 + Vitamina E 60 Capsulas",
-      "description": "Suplemento alimentar em capsulas",
-      "price": 79.99,
-      "category": "Vitaminas",
-      "id": 5
-    },
-    {
-      "name": "Glutamina 250g Growfh",
+      "name": "Glutamina 250g Growth",
       "description": "Suplemento alimentar em pó",
       "price": 59.9,
       "category": "Aminoácidos",
       "id": 6
     },
     {
-      "name": "Cafeína 200mg 60 cápsulas Growfh",
+      "name": "Cafeína 200mg 60 cápsulas Growth",
       "description": "Suplementos alimentar em cápsulas",
       "price": 31.99,
       "category": "Termogênicos",
@@ -55,6 +48,20 @@
       "price": 119.99,
       "category": "Pré-Treino",
       "id": 8
+    },
+    {
+      "name": "Hipercalorico Max Tiitanum",
+      "description": "Hipercalorico Super Mass Max Tiitanum 2kg",
+      "price": 120,
+      "category": "Carboidratos",
+      "id": 9
+    },
+    {
+      "name": "Whey Protein Integral Medica",
+      "description": "Whey Protein Integral Medica 900g sabor chocolate",
+      "price": 89.9,
+      "category": "Proteínas",
+      "id": 10
     }
   ]
 }
