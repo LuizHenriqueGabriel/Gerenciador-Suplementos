@@ -67,7 +67,6 @@ export class ProductList implements OnInit {
     'actions',
   ];
   private readonly sortableFields: (keyof Product)[] = [
-    'id',
     'name',
     'description',
     'category',

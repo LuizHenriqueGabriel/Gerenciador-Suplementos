@@ -22,9 +22,9 @@
       "id": 4
     },
     {
-      "name": "Glutamina 250g Growth",
+      "name": "Glutamina 300g Max Titanium",
       "description": "Suplemento alimentar em pó",
-      "price": 59.9,
+      "price": 80.9,
       "category": "Aminoácidos",
       "id": 6
     },
@@ -50,18 +50,11 @@
       "id": 9
     },
     {
-      "name": "Whey Protein Integral Medica",
-      "description": "Whey Protein Integral Medica 900g sabor chocolate",
-      "price": 89.9,
-      "category": "Proteínas",
-      "id": 10
-    },
-    {
-      "name": "Whey Protein Caramelo",
-      "description": "Supelemento alimentar",
+      "name": "Whey Caramelo 1kg",
+      "description": "Suplemento alimentar em pó",
       "price": 150,
       "category": "Proteínas",
-      "id": 11
+      "id": 12
     }
   ]
 }
