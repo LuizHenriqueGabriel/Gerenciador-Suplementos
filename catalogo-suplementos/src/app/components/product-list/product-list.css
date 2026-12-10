@@ -1,5 +1,3 @@
-
-/* Área principal da página */
 .product-list {
   max-width: 1200px;
   width: 100%;
@@ -8,7 +6,6 @@
   padding-bottom: 32px;
 }
 
-/* Cabeçalho da página */
 .header {
   display: flex;
   align-items: center;
@@ -18,7 +15,6 @@
   margin-bottom: 28px;
 }
 
-/* Título principal */
 .header-text h1 {
   font: var(--mat-sys-headline-large);
   font-weight: 700;
@@ -26,14 +22,12 @@
   margin: 0 0 8px;
 }
 
-/* Subtítulo */
 .header-text p {
   font: var(--mat-sys-body-medium);
   color: var(--mat-sys-on-surface-variant);
   margin: 0;
 }
 
-/* Painel principal */
 .products-panel {
   min-width: 0;
 }
@@ -42,7 +36,6 @@ mat-card-content {
   padding-top: 24px;
 }
 
-/* Área dos filtros */
 .filters {
   display: flex;
   align-items: center;
@@ -67,7 +60,6 @@ mat-card-content {
   box-sizing: border-box;
 }
 
-/* Tabela de produtos */
 .product-table {
   width: 100%;
   min-width: 800px;
@@ -78,43 +70,36 @@ mat-card-content {
   background: var(--mat-sys-surface-container-low);
 }
 
-/* Identificador do produto */
 .product-id {
   color: var(--mat-sys-on-surface-variant);
   font: var(--mat-sys-body-small);
 }
 
-/* Nome do produto */
 .product-name {
   font-weight: 600;
 }
 
-/* Descrição do produto */
 .product-description {
   color: var(--mat-sys-on-surface-variant);
   font: var(--mat-sys-body-small);
 }
 
-/* Preço do suplemento */
 .product-price {
   font-weight: 600;
   white-space: nowrap;
 }
 
-/* Área dos botões de ação */
 .actions {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-/* Paginação */
 mat-paginator {
   width: 100%;
   margin-top: 12px;
 }
 
-/* Mensagem de carregamento */
 .status-message {
   display: flex;
   align-items: center;
@@ -123,7 +108,7 @@ mat-paginator {
   padding: 24px;
 }
 
-/* Mensagem de erro */
+
 .error-message {
   display: flex;
   align-items: center;
@@ -162,7 +147,6 @@ mat-paginator {
   margin: 0;
 }
 
-/* Responsividade para celulares */
 @media (max-width: 600px) {
 
   .header {

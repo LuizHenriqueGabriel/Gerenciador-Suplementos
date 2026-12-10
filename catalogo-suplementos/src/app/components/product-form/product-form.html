@@ -1,5 +1,3 @@
-
-<!-- Cabeçalho do modal de cadastro e edição. -->
 <div mat-dialog-title class="dialog-header">
 
   <div class="dialog-title-content">
@@ -26,7 +24,6 @@
 
   </div>
 
-  <!-- Botão para fechar o modal. -->
   <button
     mat-icon-button
     type="button"
@@ -42,15 +39,14 @@
 
 </div>
 
-<!-- Separador do cabeçalho. -->
+
 <mat-divider></mat-divider>
 
-<!-- Formulário reativo. -->
+
 <form [formGroup]="form" (ngSubmit)="save()">
 
   <mat-dialog-content class="form-content">
 
-    <!-- Nome do suplemento. -->
     <mat-form-field appearance="outline">
 
       <mat-label>Nome do suplemento</mat-label>
@@ -65,18 +61,17 @@
       <mat-error>
 
         @if (form.controls.name.hasError('required')) {
-          Informe o nome.
+          
         } @else if (form.controls.name.hasError('minlength')) {
-          O nome deve ter pelo menos 3 caracteres.
+          
         } @else {
-          O nome deve ter no máximo 80 caracteres.
+        
         }
 
       </mat-error>
 
     </mat-form-field>
 
-    <!-- Descrição do suplemento. -->
     <mat-form-field appearance="outline">
 
       <mat-label>Descrição</mat-label>
@@ -102,10 +97,8 @@
 
     </mat-form-field>
 
-    <!-- Organiza categoria e preço na mesma linha. -->
     <div class="form-row">
 
-      <!-- Categoria do suplemento. -->
       <mat-form-field appearance="outline">
 
         <mat-label>Categoria</mat-label>
@@ -128,7 +121,7 @@
 
       </mat-form-field>
 
-      <!-- Preço do suplemento. -->
+    
       <mat-form-field appearance="outline">
 
         <mat-label>Preço</mat-label>
@@ -149,7 +142,7 @@
           @if (form.controls.price.hasError('required')) {
             Informe o preço.
           } @else {
-            O preço deve ser de pelo menos R$ 0,01.
+         
           }
 
         </mat-error>
@@ -177,11 +170,7 @@
     }
 
   </mat-dialog-content>
-
-  <!-- Separador dos botões de ação. -->
   <mat-divider></mat-divider>
-
-  <!-- Botões de ação do formulário. -->
   <mat-dialog-actions align="end" class="dialog-actions">
 
     <button
@@ -191,7 +180,6 @@
       class="cancel-button"
       [disabled]="saving()">
 
-      Cancelar
 
     </button>
 
@@ -201,23 +189,18 @@
       class="save-button"
       [disabled]="form.invalid || saving()">
 
+     
+
       @if (saving()) {
-
-        <mat-spinner
-          diameter="18"
-          aria-label="Salvando suplemento">
-        </mat-spinner>
-
-        Salvando...
-
+        <mat-spinner ...></mat-spinner>
       } @else {
-
         <mat-icon>check</mat-icon>
+      }
 
-        {{ isEdit
-          ? 'Salvar alterações'
-          : 'Cadastrar suplemento' }}
-
+      @if (saving()) {
+        Salvando...
+      } @else {
+          {{ isEdit ? 'Salvar alterações' : 'Cadastrar suplemento' }}
       }
 
     </button>

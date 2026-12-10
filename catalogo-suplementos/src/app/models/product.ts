@@ -6,7 +6,6 @@ export interface Product {
   category: string;
 }
 
-/** Parâmetros aceitos na listagem (busca, filtro, ordenação e paginação). */
 export interface ProductQuery {
   search?: string;
   category?: string;
@@ -16,7 +15,6 @@ export interface ProductQuery {
   limit?: number;
 }
 
-/** Resposta paginada: itens da página + total de registros. */
 export interface PagedResult<T> {
   items: T[];
   total: number;

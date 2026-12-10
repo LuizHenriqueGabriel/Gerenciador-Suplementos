@@ -1,5 +1,3 @@
-
-/* Cabeçalho do modal */
 .dialog-header {
   display: flex;
   align-items: center;
@@ -9,12 +7,10 @@
   margin: 0;
 }
 
-/* Remove o espaçamento padrão do título do MatDialog */
 .dialog-header::before {
   display: none;
 }
 
-/* Organização do título e do ícone */
 .dialog-title-content {
   display: flex;
   align-items: center;
@@ -22,7 +18,6 @@
   min-width: 0;
 }
 
-/* Ícone do cabeçalho */
 .dialog-icon {
   display: flex;
   align-items: center;
@@ -35,21 +30,18 @@
   border-radius: 12px;
 }
 
-/* Título do formulário */
 .dialog-title-text h2 {
   font: var(--mat-sys-title-large);
   color: var(--mat-sys-on-surface);
   margin: 0 0 6px;
 }
 
-/* Subtítulo do formulário */
 .dialog-title-text p {
   font: var(--mat-sys-body-small);
   color: var(--mat-sys-on-surface-variant);
   margin: 0;
 }
 
-/* Botão de fechar */
 .close-button {
   flex-shrink: 0;
 }
@@ -82,14 +74,12 @@ textarea {
   min-height: 90px;
 }
 
-/* Informação dos campos obrigatórios */
 .required-info {
   font: var(--mat-sys-body-small);
   color: var(--mat-sys-on-surface-variant);
   margin: 0;
 }
 
-/* Mensagem de erro da API */
 .error-message {
   display: flex;
   align-items: center;
@@ -102,12 +92,10 @@ textarea {
   font: var(--mat-sys-body-small);
 }
 
-/* Ícone da mensagem de erro */
 .error-message mat-icon {
   flex-shrink: 0;
 }
 
-/* Área dos botões */
 .dialog-actions {
   display: flex;
   justify-content: flex-end;
@@ -115,14 +103,12 @@ textarea {
   padding: 20px 24px;
 }
 
-/* Indicador de salvamento */
 .save-button mat-spinner {
   display: inline-block;
   vertical-align: middle;
   margin-right: 8px;
 }
 
-/* Responsividade para celulares */
 @media (max-width: 600px) {
 
   .dialog-header {
