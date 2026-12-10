@@ -1,11 +1,11 @@
 {
   "products": [
     {
-      "id": 2,
-      "name": "Creatina Monohidratada 300g",
-      "description": "Creatina pura micronizada sem sabor",
-      "price": 89.9,
-      "category": "Aminoácidos"
+      "name": "Creatina Monohidratada 450g",
+      "description": "Creatina pura micronizada",
+      "price": 90.9,
+      "category": "Aminoácidos",
+      "id": 2
     },
     {
       "name": "Pré-Treino Haze 100g",
@@ -22,18 +22,11 @@
       "id": 4
     },
     {
-      "name": "Glutamina 300g Max Titanium",
-      "description": "Suplemento alimentar em pó",
-      "price": 80.9,
+      "name": "Glutamina 300g Growfh",
+      "description": "Suplemento alimentar",
+      "price": 70.99,
       "category": "Aminoácidos",
       "id": 6
-    },
-    {
-      "name": "Cafeína 200mg 60 cápsulas Growth",
-      "description": "Suplementos alimentar em cápsulas",
-      "price": 31.99,
-      "category": "Termogênicos",
-      "id": 7
     },
     {
       "name": "Pré-Treino Prime MD 300g",
@@ -43,18 +36,25 @@
       "id": 8
     },
     {
-      "name": "Hipercalorico Max Tiitanum",
-      "description": "Hipercalorico Super Mass Max Tiitanum 2kg",
-      "price": 120,
-      "category": "Carboidratos",
-      "id": 9
-    },
-    {
       "name": "Whey Caramelo 1kg",
       "description": "Suplemento alimentar em pó",
       "price": 150,
       "category": "Proteínas",
       "id": 12
+    },
+    {
+      "name": "Vitamina C 60 capsulas",
+      "description": "Suplemento vitamínico",
+      "price": 50.99,
+      "category": "Vitaminas",
+      "id": 13
+    },
+    {
+      "name": "Whey Protein Chocolate Branco",
+      "description": "suplemento alimentar em pó",
+      "price": 129.99,
+      "category": "Proteínas",
+      "id": 14
     }
   ]
 }
